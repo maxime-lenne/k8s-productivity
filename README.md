@@ -60,6 +60,7 @@ kubectl apply -k environments/<env>/
 | Document | Description |
 |----------|-------------|
 | [Déploiement Local](docs/local-deployment.md) | Guide complet pour Mac avec Docker Desktop, incluant l'accès réseau local |
+| [Cluster local avec Colima](docs/local-colima.md) | Passage du cluster local à Colima (k3s) sur le Mac mini serveur |
 | [Déploiement Scaleway](docs/scaleway-deployment.md) | Guide pour déployer sur Scaleway Kubernetes |
 | [Certificats & Secrets](docs/certificats-secrets.md) | Gestion des certificats SSL, secrets, et backups PostgreSQL |
 | [FAQ & Support](docs/faq-support.md) | Dépannage, maintenance et questions fréquentes |

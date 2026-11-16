@@ -2,7 +2,9 @@
 
 Ce document détaille les étapes pour déployer l'environnement Kubernetes en local sur Mac avec Docker Desktop, en utilisant **Kustomize** pour la gestion des configurations.
 
-> Voir aussi : [Déploiement Scaleway](./scaleway-deployment.md) | [Certificats & Secrets](./certificats-secrets.md) | [FAQ & Support](./faq-support.md)
+> **Colima** : sur le Mac mini serveur, le cluster local tourne sous Colima (k3s) et non Docker Desktop. Voir [Cluster local avec Colima](./local-colima.md) pour la création du cluster, l'Ingress Controller et la StorageClass ; le reste de ce guide s'applique.
+
+> Voir aussi : [Cluster local avec Colima](./local-colima.md) | [Déploiement Scaleway](./scaleway-deployment.md) | [Certificats & Secrets](./certificats-secrets.md) | [FAQ & Support](./faq-support.md)
 
 ## Table des matières
 

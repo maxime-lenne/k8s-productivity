@@ -184,3 +184,13 @@ Context: the local Docker Desktop cluster was crash-looping (Docker VM at 8 GB w
     - [ ] Check why `supabase-secret` shows `configured` on every `kubectl apply -k` (make sure placeholder values never overwrite live secrets)
     - [ ] Document the minimum Docker Desktop resources for the local stack (>= 12 GB RAM recommended) in `docs/local-deployment.md`
     - [ ] Find out what scaled `metabase` to 0 replicas on 2026-09-21 (not done manually) and whether a script does it
+
+33. [ ] Move the local cluster from Docker Desktop to Colima (k3s) on the Mac mini server (see `docs/local-colima.md`)
+    - [x] Colima VM resized to 8 CPU / 16 GB / 100 GB, Traefik disabled in `~/.colima/default/colima.yaml`
+    - [ ] Set `kubernetes.enabled: true` in `colima.yaml` (it is `false` on 2026-11-16: k3s is inactive and the `colima` context gets "connection refused")
+    - [ ] `setup-access.sh`: install ingress-nginx `provider/cloud` instead of `provider/kind`, drop the `kindccm-*` recreation and the Docker Desktop messages
+    - [ ] Add a `standard` StorageClass (`rancher.io/local-path`, `Retain`) to the repo and apply it from `setup-access.sh` (also closes task 30)
+    - [ ] Replace Docker Desktop references in `docs/local-deployment.md`, `README.md` and `docs/faq-support.md`
+    - [ ] `--network` mode: `limactl` already listens on `*:53` (Colima's internal dnsmasq), so the host dnsmasq cannot bind 53
+    - [ ] Make sleep prevention permanent (`sudo pmset -a sleep 0`): today it only comes from a session `caffeinate`
+    - [ ] Plan the replacement of ingress-nginx (retired in March 2026)
